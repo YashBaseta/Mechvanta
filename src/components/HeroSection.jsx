@@ -1,27 +1,7 @@
-import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { TICKER_ITEMS } from '../data/mechvantaData';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
-
-const GearboxCanvas = lazy(() => import('./GearboxCanvas'));
-
-class WebGLErrorBoundary extends Component {
-  constructor(props) {
-    super(props);
-    this.state = { hasError: false };
-  }
-
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-
-  render() {
-    if (this.state.hasError) {
-      return this.props.fallback;
-    }
-    return this.props.children;
-  }
-}
 
 function IsometricStudySvg({ reducedMotion }) {
   return (
@@ -29,7 +9,7 @@ function IsometricStudySvg({ reducedMotion }) {
       viewBox="0 0 650 470"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      style={{ width: '100%', maxHeight: 330 }}
+      style={{ width: '100%', maxHeight: 350 }}
       animate={reducedMotion ? undefined : { y: [0, -8, 0] }}
       transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
       role="img"
@@ -68,11 +48,6 @@ function IsometricStudySvg({ reducedMotion }) {
 }
 
 export default function HeroSection() {
-  const [viewMode, setViewMode] = useState('3d'); // '3d' | 'schematic'
-  const [renderMode, setRenderMode] = useState('wireframe');
-  const [explosion, setExplosion] = useState(0.24);
-  const [webglUnsupported, setWebglUnsupported] = useState(false);
-  const [scrollRatio, setScrollRatio] = useState(0);
   const heroRef = useRef(null);
   const reducedMotion = usePrefersReducedMotion();
 
@@ -83,13 +58,6 @@ export default function HeroSection() {
 
   const copyY = useTransform(scrollYProgress, [0, 1], [0, -28]);
   const stageY = useTransform(scrollYProgress, [0, 1], [0, 26]);
-
-  useEffect(() => {
-    const unsubscribe = scrollYProgress.on('change', (val) => {
-      setScrollRatio(val);
-    });
-    return () => unsubscribe();
-  }, [scrollYProgress]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -162,72 +130,12 @@ export default function HeroSection() {
             </div>
 
             <div className="hero-art-stage">
-              {viewMode === 'schematic' || webglUnsupported ? (
-                <IsometricStudySvg reducedMotion={reducedMotion} />
-              ) : (
-                <WebGLErrorBoundary
-                  fallback={<IsometricStudySvg reducedMotion={reducedMotion} />}
-                >
-                  <Suspense fallback={<IsometricStudySvg reducedMotion={reducedMotion} />}>
-                    <GearboxCanvas
-                      renderMode={renderMode}
-                      explosion={explosion}
-                      scrollRatio={scrollRatio}
-                      reducedMotion={reducedMotion}
-                      onWebGLError={() => setWebglUnsupported(true)}
-                    />
-                  </Suspense>
-                </WebGLErrorBoundary>
-              )}
+              <IsometricStudySvg reducedMotion={reducedMotion} />
             </div>
 
-            <div className="hero-art-controls">
-              <div className="hero-hud-group" role="group" aria-label="Hero study view mode">
-                <button
-                  type="button"
-                  className={`hero-hud-btn ${viewMode === '3d' ? 'hero-hud-btn--active' : ''}`}
-                  onClick={() => setViewMode('3d')}
-                >
-                  3D CAD
-                </button>
-                <button
-                  type="button"
-                  className={`hero-hud-btn ${viewMode === 'schematic' ? 'hero-hud-btn--active' : ''}`}
-                  onClick={() => setViewMode('schematic')}
-                >
-                  STUDY SVG
-                </button>
-              </div>
-
-              {viewMode === '3d' && !webglUnsupported && (
-                <>
-                  <div className="hero-hud-group" role="group" aria-label="3D render style">
-                    {['wireframe', 'hybrid', 'solid'].map((m) => (
-                      <button
-                        key={m}
-                        type="button"
-                        className={`hero-hud-btn ${renderMode === m ? 'hero-hud-btn--active' : ''}`}
-                        onClick={() => setRenderMode(m)}
-                      >
-                        {m.toUpperCase()}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="hero-hud-slider">
-                    <label htmlFor="hero-explode">EXPLODE</label>
-                    <input
-                      id="hero-explode"
-                      type="range"
-                      min="0"
-                      max="1"
-                      step="0.01"
-                      value={explosion}
-                      onChange={(e) => setExplosion(parseFloat(e.target.value))}
-                    />
-                  </div>
-                </>
-              )}
+            <div className="hero-art-bottom mono">
+              <span>ENGINEERING THAT MOVES WORK FORWARD</span>
+              <span>01 / 03</span>
             </div>
           </motion.div>
         </div>

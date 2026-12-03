@@ -460,56 +460,15 @@ select {
   padding: 8px 18px;
 }
 
-.hero-art-controls {
+.hero-art-bottom {
   position: relative;
   z-index: 3;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 12px 20px 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
-  background: rgba(23, 25, 22, 0.48);
-}
-
-.hero-hud-group {
-  display: inline-flex;
-  gap: 4px;
-  background: rgba(23, 25, 22, 0.7);
-  padding: 3px;
-  border: 1px solid #3f4638;
-}
-
-.hero-hud-btn {
-  border: 0;
-  background: transparent;
-  color: #aeb4a3;
-  font: 500 10px/1 var(--font-mono);
-  letter-spacing: 0.08em;
-  padding: 6px 9px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.hero-hud-btn--active {
-  background: var(--acid);
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.hero-hud-slider {
-  display: flex;
   align-items: center;
-  gap: 8px;
-  font: 500 10px/1 var(--font-mono);
+  gap: 12px;
+  padding: 0 24px 22px;
   color: #b9c0b0;
-}
-
-.hero-hud-slider input {
-  width: 88px;
-  accent-color: var(--acid);
-  cursor: pointer;
 }
 
 /* Acid Marquee Ticker */
