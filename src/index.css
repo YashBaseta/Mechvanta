@@ -994,77 +994,216 @@ select {
   line-height: 1.6;
 }
 
-/* 05 / Industrial Digital Solutions (ERP & Python) */
+/* 05 / Industrial Digital Solutions (Compact Unified ERP Studio) */
 .digital {
   background: var(--sage-alt);
-  padding: 100px 0;
+  padding: 76px 0;
 }
 
-.digital-grid {
+.digital-compact-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 65px;
-  align-items: center;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 34px;
+  align-items: start;
 }
 
 .digital h2 {
-  font: 600 clamp(38px, 5vw, 62px) / 1.04 var(--font-display);
-  letter-spacing: -0.06em;
-  margin: 18px 0;
+  font: 600 clamp(32px, 3.6vw, 48px) / 1.04 var(--font-display);
+  letter-spacing: -0.055em;
+  margin: 14px 0;
 }
 
 .digital p {
-  font-size: 14.5px;
-  line-height: 1.8;
-  color: #65695f;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #5e6258;
 }
 
-.digital p + p {
-  margin-top: 14px;
-}
-
-.digital-card {
+.digital-mini-pipeline {
+  margin-top: 18px;
   background: var(--ink);
   color: #f6f5ed;
-  padding: 34px;
-  min-height: 350px;
+  padding: 16px 18px;
+}
+
+.digital-mini-head {
   display: flex;
-  flex-direction: column;
   justify-content: space-between;
-}
-
-.digital-card .big {
-  font: 600 clamp(34px, 4.5vw, 56px) / 1.02 var(--font-display);
-  letter-spacing: -0.06em;
-  color: var(--acid);
-  margin: 24px 0;
-}
-
-.digital-card .tag {
-  border-color: #59604f;
-  color: #e4e8dc;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  color: #b5baae;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
 }
 
 .digital-flow {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-top: 20px;
+  gap: 8px;
 }
 
 .digital-flow-step {
-  border-top: 1px solid #59604f;
-  padding-top: 12px;
-  font: 500 10px/1.5 var(--font-mono);
+  border-top: 1px solid #454a40;
+  padding-top: 9px;
+  font: 500 9.5px/1.4 var(--font-mono);
   color: #d3d8ca;
-  transition: border-color 0.25s ease;
 }
 
 .digital-flow-step b {
   display: block;
   color: var(--acid);
-  font-size: 16px;
-  margin-bottom: 6px;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.digital-left-actions {
+  margin-top: 18px;
+}
+
+.digital-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.erp-studio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.erp-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.erp-mini-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid #d5d7cc;
+  padding: 18px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.erp-mini-card:hover {
+  border-color: var(--acid-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(23, 25, 22, 0.06);
+}
+
+.erp-mini-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.erp-tool-code {
+  color: #7b8073;
+  font-size: 9.5px;
+}
+
+.erp-mini-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--acid-ink);
+  flex-shrink: 0;
+}
+
+.erp-mini-card h3 {
+  font: 600 18px/1.18 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.erp-mini-desc {
+  font-size: 12px !important;
+  line-height: 1.54 !important;
+  color: #5e6258;
+  margin: 0 !important;
+}
+
+.erp-mini-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px 0;
+  margin-top: 2px;
+  border-top: 1px solid #e4e5db;
+  border-bottom: 1px solid #e4e5db;
+}
+
+.erp-spec-label {
+  display: block;
+  font-size: 8.5px;
+  color: #7c8174;
+  margin-bottom: 3px;
+}
+
+.erp-spec-text {
+  font-size: 11px !important;
+  line-height: 1.42 !important;
+  color: #3f433a !important;
+  margin: 0 !important;
+}
+
+.erp-tool-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 2px;
+  flex-wrap: wrap;
+}
+
+.erp-tool-tag {
+  font-size: 9px;
+  color: #82867a;
+}
+
+.erp-tool-cta {
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.erp-tool-cta:hover {
+  color: var(--acid-deep);
+  transform: translateX(2px);
+}
+
+.erp-delivery-note {
+  padding: 11px 14px;
+  background: rgba(213, 243, 74, 0.17);
+  border: 1px solid #c3cd91;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #4b4f45;
+}
+
+.erp-delivery-note strong {
+  color: var(--ink);
 }
 
 /* 05 / Industries */
@@ -1422,7 +1561,7 @@ footer {
   .intro-grid,
   .detail-grid,
   .cap-grid,
-  .digital-grid,
+  .digital-compact-grid,
   .industries-grid,
   .faq-grid,
   .contact-grid {
@@ -1544,13 +1683,16 @@ footer {
   .industry-items,
   .approach-grid,
   .about-cap-grid,
-  .about-approach-grid {
+  .about-approach-grid,
+  .erp-compact-grid,
+  .erp-mini-specs {
     grid-template-columns: 1fr;
   }
 
   .about-cap-card,
-  .about-approach-box {
-    padding: 22px 18px;
+  .about-approach-box,
+  .erp-mini-card {
+    padding: 18px 16px;
   }
 
   .approach-item {

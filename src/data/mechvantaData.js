@@ -113,6 +113,53 @@ export const ERP_USE_CASES = [
   'Multi-ERP data',
 ];
 
+export const ERP_TOOLS = [
+  {
+    code: 'TOOL 01 / MATERIAL CONTROL',
+    title: 'Material Shortage Dashboard',
+    icon: 'grid',
+    description:
+      'Know which production orders are at risk because of missing materials. Combine stock, BOM demand, allocations and incoming purchase orders in one actionable view.',
+    dataRequired: 'Item master · BOM · stock · allocations · open POs · production orders',
+    whatYouGet: 'Shortage quantity · affected orders · priority list · purchase action report',
+    footerTag: 'INVENTORY + PRODUCTION',
+    serviceValue: 'ERP SQL / API data integration',
+  },
+  {
+    code: 'TOOL 02 / PURCHASE CONTROL',
+    title: 'Purchase Order Pending Dashboard',
+    icon: 'swap',
+    description:
+      'See what suppliers still need to deliver, which PO lines are overdue and where delayed material may affect production. Reduce manual follow-up across multiple ERP screens.',
+    dataRequired: 'PO header and lines · receipt history · supplier master · promised dates',
+    whatYouGet: 'Open PO quantity · overdue days · supplier-wise pending list · follow-up sheet',
+    footerTag: 'PURCHASE + SUPPLIER FOLLOW-UP',
+    serviceValue: 'Bulk ERP data extraction',
+  },
+  {
+    code: 'TOOL 03 / INVENTORY VALUE',
+    title: 'Slow-Moving & Dead Stock Analyzer',
+    icon: 'clock',
+    description:
+      'Identify materials that have not moved for months, highlight ageing inventory and estimate the value tied up in unused stock—so teams can review, reuse or rationalise it.',
+    dataRequired: 'Stock balance · material issues/consumption · last movement · item cost',
+    whatYouGet: 'Ageing buckets · last-use date · stock value · slow/dead stock review list',
+    footerTag: 'INVENTORY + WORKING CAPITAL',
+    serviceValue: 'Python automation and custom MIS reports',
+  },
+  {
+    code: 'TOOL 04 / CUSTOMER DELIVERY',
+    title: 'Customer Order Delivery Risk Dashboard',
+    icon: 'target',
+    description:
+      'Spot customer orders that may miss their promised dates by connecting sales demand with material availability, production progress, purchase delays and dispatch status.',
+    dataRequired: 'Sales orders · due dates · stock · production status · open POs · dispatch',
+    whatYouGet: 'At-risk orders · risk reason · pending quantity · action and escalation list',
+    footerTag: 'SALES + PRODUCTION + PURCHASE',
+    serviceValue: 'Python automation and custom MIS reports',
+  },
+];
+
 export const INDUSTRIES = [
   'Packaging machinery',
   'Conveyor systems',
