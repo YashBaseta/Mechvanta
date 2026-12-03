@@ -1,6 +1,6 @@
 import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Box, Layers, RotateCcw } from 'lucide-react';
+import { TICKER_ITEMS } from '../data/mechvantaData';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 const GearboxCanvas = lazy(() => import('./GearboxCanvas'));
@@ -23,92 +23,54 @@ class WebGLErrorBoundary extends Component {
   }
 }
 
-function BlueprintFallback({ explosion = 0.25, mode = 'hybrid' }) {
-  const shift = explosion * 28;
+function IsometricStudySvg({ reducedMotion }) {
   return (
-    <div
-      style={{
-        width: '100%',
-        height: '100%',
-        minHeight: '360px',
-        display: 'grid',
-        placeItems: 'center',
-        padding: '24px',
-      }}
+    <motion.svg
+      viewBox="0 0 650 470"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      style={{ width: '100%', maxHeight: 330 }}
+      animate={reducedMotion ? undefined : { y: [0, -8, 0] }}
+      transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+      role="img"
+      aria-label="Isometric mechanical system blueprint study"
     >
-      <svg
-        viewBox="0 0 420 280"
-        width="100%"
-        height="280"
-        role="img"
-        aria-label="Technical blueprint schematic of mechanical gear assembly"
-      >
-        <defs>
-          <pattern id="hero-fallback-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(0,87,255,0.1)" strokeWidth="0.7" />
-          </pattern>
-        </defs>
-        <rect width="420" height="280" fill="url(#hero-fallback-grid)" rx="8" />
-        <line x1="40" y1="140" x2="380" y2="140" stroke="#0057FF" strokeDasharray="6 5" strokeOpacity="0.45" />
-
-        {/* Rear Housing */}
-        <g transform={`translate(${-shift}, 0)`}>
-          <rect
-            x="92"
-            y="72"
-            width="38"
-            height="136"
-            rx="4"
-            fill={mode === 'wireframe' ? 'none' : 'rgba(108,124,147,0.28)'}
-            stroke="#0057FF"
-            strokeWidth="1.6"
-          />
-          <circle cx="111" cy="92" r="5" fill="#E6391A" />
-          <circle cx="111" cy="188" r="5" fill="#E6391A" />
-        </g>
-
-        {/* Gear Train */}
-        <g>
-          <circle
-            cx="210"
-            cy="140"
-            r="62"
-            fill={mode === 'wireframe' ? 'none' : 'rgba(154,168,189,0.25)'}
-            stroke="#0057FF"
-            strokeWidth="1.8"
-            strokeDasharray="8 5"
-          />
-          <circle cx="210" cy="140" r="24" fill="none" stroke="#0B1320" strokeWidth="1.8" />
-          <circle cx="210" cy="100" r="16" fill="none" stroke="#0057FF" strokeWidth="1.4" />
-          <circle cx="176" cy="160" r="16" fill="none" stroke="#0057FF" strokeWidth="1.4" />
-          <circle cx="244" cy="160" r="16" fill="none" stroke="#0057FF" strokeWidth="1.4" />
-        </g>
-
-        {/* Front Retainer */}
-        <g transform={`translate(${shift}, 0)`}>
-          <rect
-            x="294"
-            y="88"
-            width="24"
-            height="104"
-            rx="3"
-            fill={mode === 'wireframe' ? 'none' : 'rgba(108,124,147,0.25)'}
-            stroke="#1E3A8A"
-            strokeWidth="1.6"
-          />
-        </g>
-
-        <text x="20" y="262" fill="#475569" fontFamily="JetBrains Mono, monospace" fontSize="10">
-          CAD SCHEMATIC VIEW · VECTOR FALLBACK ACTIVE
-        </text>
-      </svg>
-    </div>
+      <g stroke="#D5F34A" strokeWidth="1.5" opacity="0.86">
+        <path d="M80 335L250 238L510 282L340 383L80 335Z" />
+        <path d="M250 238V125L510 169V282M340 383V270L80 222V335" />
+        <path d="M80 222L250 125L510 169" />
+        <path d="M130 305V257L204 215V263L130 305Z" />
+        <path d="M225 250V201L296 160V209L225 250Z" />
+        <path d="M320 268V218L391 177V227L320 268Z" />
+        <path d="M414 285V236L485 195V244L414 285Z" />
+        <path
+          d="M155 243L155 171L225 131L225 201M249 201L249 128M343 219L343 145L413 105L413 177"
+          opacity="0.65"
+        />
+        <path d="M80 222L80 170L250 73L510 118L510 169" opacity="0.3" />
+        <path d="M250 73V125M510 118V169" opacity="0.3" />
+        <circle cx="185" cy="330" r="22" />
+        <circle cx="185" cy="330" r="8" />
+        <circle cx="435" cy="300" r="22" />
+        <circle cx="435" cy="300" r="8" />
+      </g>
+      <g stroke="#FFFFFF" strokeWidth="1" opacity="0.3">
+        <path d="M45 400H570M85 420H525M55 80L540 80" />
+        <path d="M105 60V430M540 60V430" strokeDasharray="4 8" />
+      </g>
+      <g fill="#D5F34A" fontFamily="DM Mono, monospace" fontSize="11">
+        <text x="90" y="55">ASSEMBLY LOGIC</text>
+        <text x="435" y="430">3D / CAD</text>
+        <text x="470" y="95">01—04</text>
+      </g>
+    </motion.svg>
   );
 }
 
 export default function HeroSection() {
-  const [renderMode, setRenderMode] = useState('hybrid');
-  const [explosion, setExplosion] = useState(0.28);
+  const [viewMode, setViewMode] = useState('3d'); // '3d' | 'schematic'
+  const [renderMode, setRenderMode] = useState('wireframe');
+  const [explosion, setExplosion] = useState(0.24);
   const [webglUnsupported, setWebglUnsupported] = useState(false);
   const [scrollRatio, setScrollRatio] = useState(0);
   const heroRef = useRef(null);
@@ -119,10 +81,8 @@ export default function HeroSection() {
     offset: ['start start', 'end start'],
   });
 
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, -34]);
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.45]);
-  const stageY = useTransform(scrollYProgress, [0, 1], [0, 32]);
-  const stageScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -28]);
+  const stageY = useTransform(scrollYProgress, [0, 1], [0, 26]);
 
   useEffect(() => {
     const unsubscribe = scrollYProgress.on('change', (val) => {
@@ -148,157 +108,144 @@ export default function HeroSection() {
     },
   };
 
+  const repeatedTicker = [...TICKER_ITEMS, ...TICKER_ITEMS];
+
   return (
-    <section ref={heroRef} id="home" className="hero-section bg-blueprint-grid">
-      <div className="hero-radial-glow" aria-hidden="true" />
+    <>
+      <section ref={heroRef} className="hero">
+        <div className="wrap hero-grid">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            style={reducedMotion ? undefined : { y: copyY }}
+          >
+            <motion.div variants={itemVariants} className="eyebrow mono">
+              Engineering support for industry
+            </motion.div>
 
-      <div className="container hero-grid">
-        <motion.div
-          className="hero-copy"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          style={reducedMotion ? undefined : { y: copyY, opacity: copyOpacity }}
-        >
-          <motion.div variants={itemVariants} className="hero-status-bar">
-            <span className="hero-status-dot" aria-hidden="true" />
-            <span>INDEPENDENT ENGINEERING PARTNER · AHMEDABAD, INDIA</span>
+            <motion.h1 variants={itemVariants}>
+              When support stops. <em>We step in.</em>
+            </motion.h1>
+
+            <motion.p variants={itemVariants} className="hero-copy">
+              Machines, components and engineering work should not become a dead end when
+              OEM support is unavailable. MECHVANTA helps manufacturers move forward with
+              practical engineering support, CAD automation and measurement-based reverse
+              engineering.
+            </motion.p>
+
+            <motion.div variants={itemVariants} className="hero-actions">
+              <a className="btn" href="#services">
+                EXPLORE OUR CAPABILITIES <span aria-hidden="true">↗</span>
+              </a>
+              <a className="btn secondary" href="#contact">
+                TELL US YOUR CHALLENGE <span aria-hidden="true">↗</span>
+              </a>
+            </motion.div>
+
+            <motion.div variants={itemVariants} className="hero-note">
+              PRACTICAL ENGINEERING · CLEAR SCOPE · CUSTOMER-LED DELIVERY
+            </motion.div>
           </motion.div>
 
-          <motion.h1 variants={itemVariants} className="hero-title">
-            When OEM support stops,{' '}
-            <span className="hero-title-accent">engineering continues.</span>
-          </motion.h1>
-
-          <motion.p variants={itemVariants} className="hero-subtitle">
-            Machines, designs, and production lines should not stall when original equipment
-            support is unavailable. MECHVANTA moves engineering teams forward through reverse
-            engineering, 3D CAD modelling, machine design, and custom CAD software automation.
-          </motion.p>
-
-          <motion.div variants={itemVariants} className="hero-cta-row">
-            <a className="btn btn--primary" href="#contact">
-              Tell Us Your Challenge
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-            <a className="btn btn--ghost" href="#services">
-              Explore Engineering Services
-              <ArrowDown size={16} aria-hidden="true" />
-            </a>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="hero-capability-strip">
-            <div className="hero-cap-item">
-              <span>01 / CONTINUITY</span>
-              <strong>OEM-Independent Support</strong>
+          <motion.div
+            className="hero-art"
+            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            style={reducedMotion ? undefined : { y: stageY }}
+            transition={{ duration: reducedMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="hero-art-top">
+              <div className="art-label mono">MECHANICAL SYSTEM / STUDY 001</div>
+              <div className="art-index mono">MV—001 / ENGINEERING</div>
             </div>
-            <div className="hero-cap-item">
-              <span>02 / GEOMETRY</span>
-              <strong>Reverse &amp; 3D CAD Design</strong>
-            </div>
-            <div className="hero-cap-item">
-              <span>03 / SOFTWARE</span>
-              <strong>Custom CAD Automation</strong>
-            </div>
-          </motion.div>
-        </motion.div>
 
-        <motion.div
-          className="hero-stage"
-          initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          style={reducedMotion ? undefined : { y: stageY, scale: stageScale }}
-          transition={{ duration: reducedMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="hero-stage-header">
-            <span className="hero-stage-title">
-              <Box size={14} color="#0057FF" aria-hidden="true" />
-              <span>PLANETARY ASSEMBLY // INTERACTIVE 3D CAD VIEWPORT</span>
-            </span>
-            <span>DRAG TO ORBIT</span>
-          </div>
-
-          <div className="hero-stage-canvas-wrap">
-            {webglUnsupported ? (
-              <BlueprintFallback explosion={explosion} mode={renderMode} />
-            ) : (
-              <WebGLErrorBoundary
-                fallback={<BlueprintFallback explosion={explosion} mode={renderMode} />}
-              >
-                <Suspense
-                  fallback={<BlueprintFallback explosion={explosion} mode={renderMode} />}
+            <div className="hero-art-stage">
+              {viewMode === 'schematic' || webglUnsupported ? (
+                <IsometricStudySvg reducedMotion={reducedMotion} />
+              ) : (
+                <WebGLErrorBoundary
+                  fallback={<IsometricStudySvg reducedMotion={reducedMotion} />}
                 >
-                  <GearboxCanvas
-                    renderMode={renderMode}
-                    explosion={explosion}
-                    scrollRatio={scrollRatio}
-                    reducedMotion={reducedMotion}
-                    onWebGLError={() => setWebglUnsupported(true)}
-                  />
-                </Suspense>
-              </WebGLErrorBoundary>
-            )}
-          </div>
+                  <Suspense fallback={<IsometricStudySvg reducedMotion={reducedMotion} />}>
+                    <GearboxCanvas
+                      renderMode={renderMode}
+                      explosion={explosion}
+                      scrollRatio={scrollRatio}
+                      reducedMotion={reducedMotion}
+                      onWebGLError={() => setWebglUnsupported(true)}
+                    />
+                  </Suspense>
+                </WebGLErrorBoundary>
+              )}
+            </div>
 
-          <div className="hero-stage-hud">
-            <div className="hud-toggle-group" role="group" aria-label="CAD display mode">
-              {[
-                { id: 'wireframe', label: 'WIREFRAME' },
-                { id: 'hybrid', label: 'CAD HYBRID' },
-                { id: 'solid', label: 'SOLID' },
-              ].map((item) => (
+            <div className="hero-art-controls">
+              <div className="hero-hud-group" role="group" aria-label="Hero study view mode">
                 <button
-                  key={item.id}
                   type="button"
-                  onClick={() => setRenderMode(item.id)}
-                  className={`hud-toggle-btn ${
-                    renderMode === item.id ? 'hud-toggle-btn--active' : ''
-                  }`}
+                  className={`hero-hud-btn ${viewMode === '3d' ? 'hero-hud-btn--active' : ''}`}
+                  onClick={() => setViewMode('3d')}
                 >
-                  {item.label}
+                  3D CAD
                 </button>
-              ))}
-            </div>
+                <button
+                  type="button"
+                  className={`hero-hud-btn ${viewMode === 'schematic' ? 'hero-hud-btn--active' : ''}`}
+                  onClick={() => setViewMode('schematic')}
+                >
+                  STUDY SVG
+                </button>
+              </div>
 
-            <div className="hud-slider-wrap">
-              <Layers size={14} color="#0057FF" aria-hidden="true" />
-              <label htmlFor="explosion-range">EXPLODE</label>
-              <input
-                id="explosion-range"
-                type="range"
-                min="0"
-                max="1"
-                step="0.01"
-                value={explosion}
-                onChange={(e) => setExplosion(parseFloat(e.target.value))}
-                className="hud-slider"
-              />
-              <span>{Math.round(explosion * 100)}%</span>
-              <button
-                type="button"
-                aria-label="Reset exploded view"
-                title="Reset assembly view"
-                onClick={() => {
-                  setExplosion(0);
-                  setRenderMode('hybrid');
-                }}
-                style={{
-                  background: '#ffffff',
-                  border: '1px solid #c3d0e0',
-                  borderRadius: '3px',
-                  color: '#3e4c5e',
-                  padding: '4px 6px',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                }}
-              >
-                <RotateCcw size={12} />
-              </button>
+              {viewMode === '3d' && !webglUnsupported && (
+                <>
+                  <div className="hero-hud-group" role="group" aria-label="3D render style">
+                    {['wireframe', 'hybrid', 'solid'].map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        className={`hero-hud-btn ${renderMode === m ? 'hero-hud-btn--active' : ''}`}
+                        onClick={() => setRenderMode(m)}
+                      >
+                        {m.toUpperCase()}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="hero-hud-slider">
+                    <label htmlFor="hero-explode">EXPLODE</label>
+                    <input
+                      id="hero-explode"
+                      type="range"
+                      min="0"
+                      max="1"
+                      step="0.01"
+                      value={explosion}
+                      onChange={(e) => setExplosion(parseFloat(e.target.value))}
+                    />
+                  </div>
+                </>
+              )}
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      <div className="ticker" aria-label="Core capabilities ticker">
+        <div className="ticker-track">
+          {repeatedTicker.map((item, idx) => (
+            <span
+              key={`${item}-${idx}`}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 36 }}
+            >
+              <span>{item}</span>
+              <b aria-hidden="true">✳</b>
+            </span>
+          ))}
+        </div>
       </div>
-    </section>
+    </>
   );
 }

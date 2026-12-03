@@ -119,57 +119,57 @@ export default function GearboxCanvas({
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
     camera.position.set(0.3, 0.65, 6.2);
 
-    // Bright Engineering Studio Lighting for Light Theme
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.35);
+    // Olive-Charcoal Studio Lighting with Acid-Lime & Warm Paper Key Lights
+    const ambientLight = new THREE.AmbientLight(0xf1f0e9, 0.85);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.1);
-    keyLight.position.set(4, 6, 5);
+    const keyLight = new THREE.DirectionalLight(0xd5f34a, 1.9);
+    keyLight.position.set(4, 5, 5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x0057ff, 1.15);
+    const rimLight = new THREE.DirectionalLight(0xe64e36, 1.15);
     rimLight.position.set(-5, -3, 3);
     scene.add(rimLight);
 
-    const fillLight = new THREE.PointLight(0xeef4ff, 1.5, 20);
+    const fillLight = new THREE.PointLight(0xfffefa, 1.4, 20);
     fillLight.position.set(0, 3.5, 4);
     scene.add(fillLight);
 
-    // Materials (Machined Steel, Brushed Aluminum, Vermilion Hardware & Cobalt Blueprint Wires)
+    // Materials (Charcoal Steel, Brushed Titanium, Acid Lime CAD Wireframe, Signal Red Bolts)
     const steelMaterial = new THREE.MeshStandardMaterial({
-      color: 0x6c7c93,
-      metalness: 0.65,
-      roughness: 0.28,
-      transparent: true,
-      opacity: 1,
-    });
-
-    const titaniumMaterial = new THREE.MeshStandardMaterial({
-      color: 0x9aa8bd,
+      color: 0x3b4036,
       metalness: 0.72,
-      roughness: 0.22,
-      transparent: true,
-      opacity: 1,
-    });
-
-    const accentMaterial = new THREE.MeshStandardMaterial({
-      color: 0xe6391a,
-      metalness: 0.45,
       roughness: 0.32,
       transparent: true,
       opacity: 1,
     });
 
-    const cyanWireMaterial = new THREE.LineBasicMaterial({
-      color: 0x0057ff,
+    const titaniumMaterial = new THREE.MeshStandardMaterial({
+      color: 0x676d5f,
+      metalness: 0.78,
+      roughness: 0.25,
       transparent: true,
-      opacity: 0.8,
+      opacity: 1,
+    });
+
+    const accentMaterial = new THREE.MeshStandardMaterial({
+      color: 0xe64e36,
+      metalness: 0.5,
+      roughness: 0.34,
+      transparent: true,
+      opacity: 1,
+    });
+
+    const cyanWireMaterial = new THREE.LineBasicMaterial({
+      color: 0xd5f34a,
+      transparent: true,
+      opacity: 0.86,
     });
 
     const subtleWireMaterial = new THREE.LineBasicMaterial({
-      color: 0x1e3a8a,
+      color: 0xf1f0e9,
       transparent: true,
-      opacity: 0.48,
+      opacity: 0.36,
     });
 
     // Root Assembly Group
@@ -185,11 +185,11 @@ export default function GearboxCanvas({
     const axisLine = new THREE.Line(
       axisGeo,
       new THREE.LineDashedMaterial({
-        color: 0x0057ff,
+        color: 0xd5f34a,
         dashSize: 0.12,
         gapSize: 0.08,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.5,
       })
     );
     axisLine.computeLineDistances();

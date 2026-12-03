@@ -1,35 +1,26 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/mechvantaData';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
-export function BrandLogo() {
+export function BrandLogo({ light = false }) {
   return (
-    <a className="brand-lockup" href="#home" aria-label="MECHVANTA home">
-      <span className="brand-emblem" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-          <path
-            d="M12 48V16L32 36L52 16V48"
-            stroke="#0057FF"
-            strokeWidth="5.5"
-            strokeLinecap="square"
-            strokeLinejoin="miter"
-          />
-          <circle cx="32" cy="16" r="4" fill="#E6391A" />
-          <path d="M12 48H21M43 48H52" stroke="#0B1320" strokeWidth="4" />
-        </svg>
-      </span>
-      <span className="brand-text">
-        <strong>MECHVANTA</strong>
-        <span>ENGINEERING BEYOND OEM</span>
-      </span>
+    <a
+      className="brand"
+      href="#home"
+      style={light ? { color: '#f5f4eb' } : undefined}
+      aria-label="MECHVANTA home"
+    >
+      MECHVANTA<span>®</span>
+      <small style={light ? { color: '#aeb4a3' } : undefined}>
+        ENGINEERING BEYOND OEM
+      </small>
     </a>
   );
 }
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const reducedMotion = usePrefersReducedMotion();
@@ -40,15 +31,6 @@ export default function Navbar() {
     damping: 28,
     restDelta: 0.001,
   });
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 18);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     const sectionIds = ['home', ...NAV_LINKS.map((l) => l.id), 'contact'];
@@ -82,24 +64,27 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const handleLinkClick = () => {
-    setMobileOpen(false);
-  };
-
   return (
     <>
-      <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
-        <div className="container nav-inner">
+      <div className="topbar">
+        <div className="wrap">
+          <span>Independent engineering support · Ahmedabad, India</span>
+          <span>Built around your production reality</span>
+        </div>
+      </div>
+
+      <header className="nav">
+        <div className="wrap navin">
           <BrandLogo />
 
-          <nav className="nav-desktop" aria-label="Primary navigation">
+          <nav className="links" aria-label="Primary navigation">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <a
                   key={link.id}
                   href={`#${link.id}`}
-                  className={`nav-link ${isActive ? 'nav-link--active' : ''}`}
+                  className={isActive ? 'nav-link--active' : ''}
                 >
                   {link.label}
                   {isActive && (
@@ -118,21 +103,19 @@ export default function Navbar() {
             })}
           </nav>
 
-          <div className="nav-actions">
-            <a className="btn btn--primary nav-cta" href="#contact">
-              Discuss Requirement
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-            <button
-              type="button"
-              className="nav-mobile-toggle"
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((prev) => !prev)}
-            >
-              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
+          <a className="navcta" href="#contact">
+            DISCUSS A CHALLENGE <span aria-hidden="true">↗</span>
+          </a>
+
+          <button
+            type="button"
+            className="menu-btn"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </header>
 
@@ -148,10 +131,10 @@ export default function Navbar() {
         {mobileOpen && (
           <motion.div
             className="mobile-drawer"
-            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -12 }}
+            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
-            transition={{ duration: 0.22 }}
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
             role="dialog"
             aria-label="Mobile navigation"
           >
@@ -160,20 +143,19 @@ export default function Navbar() {
                 key={link.id}
                 href={`#${link.id}`}
                 className="mobile-drawer-link"
-                onClick={handleLinkClick}
+                onClick={() => setMobileOpen(false)}
               >
                 <span>{link.label}</span>
-                <ArrowUpRight size={18} aria-hidden="true" />
+                <span aria-hidden="true">↗</span>
               </a>
             ))}
             <a
               href="#contact"
-              className="btn btn--primary"
+              className="btn"
               style={{ marginTop: 18, width: '100%' }}
-              onClick={handleLinkClick}
+              onClick={() => setMobileOpen(false)}
             >
-              Discuss Your Requirement
-              <ArrowUpRight size={16} aria-hidden="true" />
+              DISCUSS A CHALLENGE <span aria-hidden="true">↗</span>
             </a>
           </motion.div>
         )}

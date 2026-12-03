@@ -3,59 +3,16 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 const RULER_SECTIONS = [
-  { id: 'home', code: '01', label: 'HERO' },
-  { id: 'intro', code: '02', label: 'IDENTITY' },
-  { id: 'services', code: '03', label: 'SERVICES' },
-  { id: 'cad', code: '04', label: 'CAD LAB' },
-  { id: 'industries', code: '05', label: 'SECTORS' },
-  { id: 'process', code: '06', label: 'PROCESS' },
-  { id: 'portfolio', code: '07', label: 'DEMOS' },
-  { id: 'about', code: '08', label: 'ABOUT' },
-  { id: 'contact', code: '09', label: 'ENQUIRY' },
+  { id: 'home', code: '00', label: 'HERO' },
+  { id: 'about', code: '01', label: 'WHO' },
+  { id: 'services', code: '02', label: 'WORK' },
+  { id: 'cad', code: '04', label: 'CAD' },
+  { id: 'digital', code: '05', label: 'ERP' },
+  { id: 'industries', code: '05', label: 'IND' },
+  { id: 'method', code: '06', label: 'METHOD' },
+  { id: 'faq', code: '07', label: 'FAQ' },
+  { id: 'contact', code: '08', label: 'TALK' },
 ];
-
-export function ScrollSectionHeader({
-  eyebrow,
-  title,
-  copy,
-  eyebrowDark = false,
-}) {
-  const reducedMotion = usePrefersReducedMotion();
-
-  return (
-    <motion.div
-      className="section-header"
-      initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: reducedMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div>
-        <span className={`eyebrow ${eyebrowDark ? 'eyebrow--dark' : ''}`}>
-          {eyebrow}
-        </span>
-        <h2 className="section-header-title">{title}</h2>
-        {!reducedMotion && (
-          <motion.div
-            aria-hidden="true"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            style={{
-              height: 2,
-              width: 72,
-              marginTop: 14,
-              background: 'linear-gradient(90deg, var(--accent-cyan), var(--accent-signal))',
-              transformOrigin: '0% 50%',
-            }}
-          />
-        )}
-      </div>
-      {copy && <p className="section-header-copy">{copy}</p>}
-    </motion.div>
-  );
-}
 
 export function ScrollRulerRail() {
   const [activeId, setActiveId] = useState('home');
